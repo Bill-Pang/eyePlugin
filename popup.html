@@ -12,7 +12,7 @@
       font-family: sans-serif;
     }
     .main {
-      width: 200px;
+      width: 280px;
       height: auto;
       padding: 10px;
       border-radius: 12px;
@@ -27,16 +27,129 @@
       font-weight: bold;
       color: #2c3e50;
     }
+    .section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+    .rule-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rule-form input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .rule-form-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rule-form-row label {
+      flex: 1;
+      font-size: 12px;
+      color: #4b5563;
+    }
+    .rule-form-row input[type="range"] {
+      flex: 2;
+    }
+    .rule-brightness {
+      min-width: 16px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .add-btn {
+      width: 100%;
+      padding: 6px 0;
+      border: none;
+      border-radius: 6px;
+      background: #2c3e50;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .add-btn:hover {
+      background: #1f2d3a;
+    }
+    .rule-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .rule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 13px;
+    }
+    .rule-item:last-child {
+      border-bottom: none;
+    }
+    .rule-info {
+      flex: 1;
+      min-width: 0;
+      word-break: break-all;
+    }
+    .rule-info .domain {
+      color: #111827;
+    }
+    .rule-info .value {
+      color: #6b7280;
+      margin-left: 4px;
+    }
+    .delete-btn {
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      color: #ef4444;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .empty-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
   </style>
 </head>
 
 <body>
   <div class="main">
-    <label>亮度（<span class="brightness">2</span>）：</label>
+    <label>当前页亮度（<span class="brightness">2</span>）：</label>
     <input type="range" min="0" max="10" id="brightnessInpt" />
+
+    <div class="section">
+      <div class="section-title">域名默认亮度</div>
+      <div class="rule-form">
+        <input type="text" id="domainInput" placeholder="例如：github.com" />
+        <div class="rule-form-row">
+          <label>亮度（<span class="rule-brightness" id="ruleBrightnessText">2</span>）</label>
+          <input type="range" min="0" max="10" id="ruleBrightnessInput" value="2" />
+        </div>
+        <button type="button" class="add-btn" id="addRuleBtn">添加</button>
+      </div>
+      <ul class="rule-list" id="ruleList"></ul>
+      <div class="empty-tip" id="emptyTip">暂无域名规则</div>
+    </div>
   </div>
 
-  <!-- 把脚本放在 body 末尾，确保 DOM 已加载 -->
   <script src="popup.js"></script>
 </body>
 </html>
